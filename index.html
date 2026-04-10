@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mariam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:#faf6f0;
+  min-height:100vh;
+  font-family:'Cormorant Garamond',serif;
+  display:flex; flex-direction:column; align-items:center;
+  padding:2rem 1rem 4rem;
+  overflow-x:hidden;
+}
+.petal-bg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.fp {
+  position:absolute;
+  border-radius:60% 40% 60% 40%;
+  animation:petalFall linear infinite;
+  opacity:0;
+}
+@keyframes petalFall {
+  0%   { transform:translateY(-20px) rotate(0deg); opacity:0; }
+  8%   { opacity:0.5; }
+  90%  { opacity:0.2; }
+  100% { transform:translateY(102vh) rotate(480deg); opacity:0; }
+}
+.card {
+  position:relative; z-index:1;
+  width:min(660px, 95vw);
+  background:#fff;
+  border:1px solid #f5c6dd;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 8px 60px rgba(200,67,122,0.1);
+}
+.stripe { height:5px; background:repeating-linear-gradient(90deg,#c8437a 0 40px,#e87aaa 40px 80px,#c9a84c 80px 120px); }
+.header { text-align:center; padding:2.5rem 2rem 1.5rem; border-bottom:1px solid #f5c6dd; }
+.lbl      { font-family:'Cinzel',serif; font-size:10px; letter-spacing:0.3em; color:#c9a84c; text-transform:uppercase; opacity:0; animation:fadeUp 0.8s ease forwards 0.4s; }
+.name     { font-size:clamp(50px,10vw,76px); font-weight:300; font-style:italic; color:#c8437a; line-height:1.05; letter-spacing:-1px; opacity:0; animation:fadeUp 0.9s ease forwards 0.8s; }
+.age-line { font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.22em; color:#bbb; margin-top:4px; opacity:0; animation:fadeUp 0.8s ease forwards 1.2s; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.cake-wrap { display:flex; justify-content:center; padding:1.8rem 0 0.5rem; opacity:0; animation:fadeUp 1s ease forwards 1.6s; }
+.cake-float { animation:bob 3.5s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes flk1 { 0%,100%{transform:scaleY(1) scaleX(1)} 45%{transform:scaleY(0.78) scaleX(1.2) translateY(2px)} }
+@keyframes flk2 { 0%,100%{transform:scaleY(1) scaleX(1)} 45%{transform:scaleY(0.72) scaleX(1.28) translateY(3px)} }
+.f1{transform-origin:50% 90%;animation:flk1 0.55s ease-in-out infinite;}
+.f2{transform-origin:50% 90%;animation:flk2 0.6s  ease-in-out infinite 0.1s;}
+.f3{transform-origin:50% 90%;animation:flk1 0.5s  ease-in-out infinite 0.2s;}
+.scene { position:relative; display:flex; justify-content:center; padding:0.5rem 0; }
+#lilyCanvas { display:block; margin:0 auto; }
+.bird { position:absolute; top:18px; left:-60px; animation:fly 9s ease-in-out infinite 2.5s; }
+@keyframes fly {
+  0%  {transform:translateX(0)     translateY(0)    scaleX(1);}
+  30% {transform:translateX(200px) translateY(-26px) scaleX(1);}
+  50% {transform:translateX(460px) translateY(5px)   scaleX(1);}
+  51% {transform:translateX(460px) translateY(5px)   scaleX(-1);}
+  80% {transform:translateX(180px) translateY(-20px) scaleX(-1);}
+  100%{transform:translateX(0)     translateY(0)    scaleX(1);}
+}
+.msg-section { padding:1.5rem 2.5rem 2.5rem; text-align:center; border-top:1px solid #f5c6dd; }
+.deco { font-size:18px; color:#e87aaa; letter-spacing:0.18em; opacity:0; animation:fadeUp 0.7s ease forwards 0.1s; animation-play-state:paused; }
+.deco.go { animation-play-state:running; }
+.msg-body {
+  font-size:clamp(17px,2.8vw,21px);
+  font-style:italic; font-weight:300;
+  line-height:1.95; color:#5a3040;
+  margin:1.1rem 0 0;
+  min-height:80px;
+}
+.word { display:inline; opacity:0; transition:opacity 0.38s ease; }
+.word.on { opacity:1; }
+
+/* Overlay */
+#overlay {
+  position:fixed; inset:0;
+  background:rgba(250,246,240,0.97);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px;
+  font-family:'Cinzel',serif;
+  cursor:pointer; z-index:9999;
+}
+#overlay .ov-icon  { font-size:52px; animation:bob 2s ease-in-out infinite; }
+#overlay .ov-title { font-size:clamp(18px,4vw,26px); color:#c8437a; letter-spacing:0.08em; }
+#overlay .ov-sub   { font-size:12px; color:#c9a84c; letter-spacing:0.22em; }
+</style>
+</head>
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" src="Kalimat.mp3" preload="auto"></audio>
+
+<!-- Tap overlay -->
+<div id="overlay">
+  <div class="ov-icon">🎵</div>
+  <div class="ov-title">Tap to start the celebration</div>
+  <div class="ov-sub">for Mariam &nbsp;✦&nbsp; 2025</div>
+</div>
+
+<div class="petal-bg" id="petalBg"></div>
+
+<div class="card">
+  <div class="stripe"></div>
+
+  <div class="header">
+    <div class="lbl">A birthday wish for</div>
+    <div class="name">Mariam</div>
+    <div class="age-line">Twenty Years &nbsp;·&nbsp; 2025</div>
+  </div>
+
+  <!-- Cake -->
+  <div class="cake-wrap">
+    <div class="cake-float">
+      <svg width="210" height="170" viewBox="0 0 210 170" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="105" cy="162" rx="80" ry="8" fill="#f0e0ea" opacity="0.5"/>
+        <rect x="28" y="114" width="150" height="46" rx="7" fill="#f5c6dd"/>
+        <rect x="28" y="114" width="150" height="11" fill="#fdf0f6"/>
+        <path d="M33,114 Q41,104 50,114 Q59,124 68,114 Q77,104 86,114 Q95,124 104,114 Q113,104 122,114 Q131,124 140,114 Q149,104 158,114 Q167,124 172,114" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <rect x="52" y="75" width="106" height="41" rx="7" fill="#e87aaa"/>
+        <rect x="52" y="75" width="106" height="10" fill="#f9d4e8"/>
+        <path d="M56,75 Q63,66 72,75 Q80,84 89,75 Q97,66 106,75 Q114,84 123,75 Q131,66 140,75 Q148,84 154,75" fill="none" stroke="#fdf0f6" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="76"  y="53" width="8" height="24" rx="4" fill="#c8437a"/>
+        <rect x="101" y="49" width="8" height="28" rx="4" fill="#7eaa6d"/>
+        <rect x="126" y="53" width="8" height="24" rx="4" fill="#c9a84c"/>
+        <g class="f1"><ellipse cx="80"  cy="49" rx="4" ry="6.5" fill="#f9a825"/><ellipse cx="80"  cy="50" rx="2.5" ry="4" fill="#fff9c4"/></g>
+        <g class="f2"><ellipse cx="105" cy="45" rx="4" ry="7"   fill="#f9a825"/><ellipse cx="105" cy="46" rx="2.5" ry="4.5" fill="#fff9c4"/></g>
+        <g class="f3"><ellipse cx="130" cy="49" rx="4" ry="6.5" fill="#f9a825"/><ellipse cx="130" cy="50" rx="2.5" ry="4" fill="#fff9c4"/></g>
+        <circle cx="50"  cy="137" r="4.5" fill="#c8437a"/>
+        <circle cx="72"  cy="143" r="3.5" fill="#c9a84c"/>
+        <circle cx="94"  cy="137" r="4.5" fill="#7eaa6d"/>
+        <circle cx="116" cy="143" r="3.5" fill="#c8437a"/>
+        <circle cx="138" cy="137" r="4.5" fill="#c9a84c"/>
+        <circle cx="160" cy="143" r="3.5" fill="#7eaa6d"/>
+        <text x="105" y="100" text-anchor="middle" font-family="Cinzel,serif" font-size="14" fill="white" font-weight="500" letter-spacing="2">20</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Scene -->
+  <div class="scene" style="height:300px;">
+    <svg class="bird" width="44" height="28" viewBox="0 0 44 28" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="22" cy="17" rx="11" ry="6" fill="#c8437a"/>
+      <path d="M11,17 Q5,13 3,19 Q7,16 11,17Z" fill="#a0305e"/>
+      <circle cx="32" cy="13" r="6" fill="#c8437a"/>
+      <path d="M37,12 L43,13.5 L37,15Z" fill="#c9a84c"/>
+      <circle cx="33.5" cy="11.5" r="1.5" fill="white"/>
+      <circle cx="33.8" cy="11.5" r="0.8" fill="#222"/>
+      <path id="wUp" d="M14,13 Q22,4 30,13" fill="none" stroke="#e87aaa" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14,18 Q22,24 30,18" fill="none" stroke="#a0305e" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+    <canvas id="lilyCanvas" width="300" height="300"></canvas>
+  </div>
+
+  <!-- Message -->
+  <div class="msg-section">
+    <div class="deco" id="deco">— ✦ —</div>
+    <div class="msg-body" id="msgBody"></div>
+  </div>
+
+  <div class="stripe"></div>
+</div>
+
+<script>
+/* ---- Music: play from 1:39 (99s) → stop at 3:02 (182s) ---- */
+var MUSIC_START = 99;
+var MUSIC_END   = 182;
+var music = document.getElementById('bgMusic');
+
+music.addEventListener('loadedmetadata', function(){
+  music.currentTime = MUSIC_START;
+});
+
+music.addEventListener('timeupdate', function(){
+  if(music.currentTime >= MUSIC_END){
+    music.pause();
+    music.currentTime = MUSIC_START;
+  }
+});
+
+/* ---- Overlay tap to start ---- */
+document.getElementById('overlay').addEventListener('click', function(){
+  music.currentTime = MUSIC_START;
+  music.volume = 0.4;
+  music.play().catch(function(){});
+  this.style.display = 'none';
+});
+
+/* ---- Falling petals ---- */
+(function(){
+  var pb=document.getElementById('petalBg');
+  var cols=['#f4a7c5','#f5c6dd','#fde8f2','#e87aaa','#fbeaf0','#f9d4e8'];
+  for(var i=0;i<28;i++){
+    var d=document.createElement('div'); d.className='fp';
+    var s=7+Math.random()*14;
+    d.style.cssText='left:'+Math.random()*100+'%;top:'+(-20-Math.random()*50)+'px;width:'+s+'px;height:'+(s*1.7)+'px;background:'+cols[Math.floor(Math.random()*cols.length)]+';animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(Math.random()*10)+'s;transform:rotate('+(Math.random()*360)+'deg);';
+    pb.appendChild(d);
+  }
+})();
+
+/* ---- Bird wing ---- */
+var wing=document.getElementById('wUp'), wingUp=true;
+setInterval(function(){
+  wingUp=!wingUp;
+  wing.setAttribute('d', wingUp?'M14,13 Q22,4 30,13':'M14,13 Q22,22 30,13');
+},185);
+
+/* ---- LILY Canvas ---- */
+(function(){
+  var canvas=document.getElementById('lilyCanvas');
+  var ctx=canvas.getContext('2d');
+  var W=300,H=300,cx=150,cy=118;
+  var startTime=null;
+
+  function easeOut(t){ return 1-Math.pow(1-t,3); }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+  function drawStem(p){
+    var endY=298-(298-118)*p;
+    ctx.beginPath(); ctx.moveTo(150,298);
+    ctx.bezierCurveTo(148,260,152,200,150,endY);
+    ctx.strokeStyle='#5a8050'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.stroke();
+  }
+
+  function drawLeaf(t,side){
+    if(t<=0) return; t=clamp(t,0,1);
+    ctx.save(); ctx.globalAlpha=t;
+    if(side===-1){
+      ctx.beginPath(); ctx.moveTo(150,210);
+      ctx.bezierCurveTo(130,190,90,192,70,210);
+      ctx.bezierCurveTo(90,202,128,206,150,212);
+      ctx.closePath(); ctx.fillStyle='#6da55e'; ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.moveTo(150,180);
+      ctx.bezierCurveTo(172,158,210,160,222,178);
+      ctx.bezierCurveTo(202,170,168,174,150,182);
+      ctx.closePath(); ctx.fillStyle='#5a8050'; ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawPetal(angle,progress,cf,cs){
+    if(progress<=0) return;
+    var ease=easeOut(clamp(progress,0,1));
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(angle); ctx.scale(ease,ease);
+    ctx.beginPath(); ctx.moveTo(0,0);
+    ctx.bezierCurveTo(-28,-20,-32,-55,0,-88);
+    ctx.bezierCurveTo(32,-55,28,-20,0,0);
+    ctx.closePath();
+    var g=ctx.createLinearGradient(0,0,0,-88);
+    g.addColorStop(0,cf[0]); g.addColorStop(0.5,cf[1]); g.addColorStop(1,cf[2]);
+    ctx.fillStyle=g; ctx.fill();
+    ctx.strokeStyle=cs; ctx.lineWidth=1; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(0,-30,0,-60,0,-85);
+    ctx.strokeStyle='rgba(200,60,120,0.25)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawStamens(alpha){
+    if(alpha<=0) return;
+    ctx.save(); ctx.globalAlpha=alpha;
+    ctx.beginPath(); ctx.arc(cx,cy,12,0,Math.PI*2);
+    ctx.fillStyle='#fde8f2'; ctx.fill();
+    ctx.strokeStyle='#e87aaa'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2);
+    ctx.fillStyle='#fdf0f6'; ctx.fill();
+    [0,60,120,180,240,300].forEach(function(a){
+      var r=a*Math.PI/180;
+      var sx=cx+Math.sin(r)*12,sy=cy-Math.cos(r)*12;
+      var ex=cx+Math.sin(r)*36,ey=cy-Math.cos(r)*36;
+      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey);
+      ctx.strokeStyle='#7eaa6d'; ctx.lineWidth=2; ctx.lineCap='round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(ex,ey,4,0,Math.PI*2);
+      ctx.fillStyle='#c9a84c'; ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  var pc=[
+    {f:['#f5b8d0','#f08ab8','#e0609a'],s:'#d4679e'},
+    {f:['#f9c8dc','#f5a0c4','#e87aaa'],s:'#d4679e'},
+    {f:['#f0809e','#ec6090','#d84878'],s:'#c8437a'},
+    {f:['#f5b8d0','#f08ab8','#e0609a'],s:'#d4679e'},
+    {f:['#f9c8dc','#f5a0c4','#e87aaa'],s:'#d4679e'},
+    {f:['#f0809e','#ec6090','#d84878'],s:'#c8437a'},
+  ];
+  var pa=[0,1,2,3,4,5].map(function(i){ return i*(Math.PI*2/6)+(Math.PI/12); });
+  var wordsStarted=false, decoShown=false;
+
+  function draw(ts){
+    if(!startTime) startTime=ts;
+    var e=ts-startTime;
+    ctx.clearRect(0,0,W,H);
+    drawStem(easeOut(clamp(e/2200,0,1)));
+    drawLeaf(easeOut(clamp((e-2200)/800,0,1)),-1);
+    drawLeaf(easeOut(clamp((e-2600)/800,0,1)),1);
+    for(var i=0;i<6;i++) drawPetal(pa[i],clamp((e-(3800+i*380))/480,0,1),pc[i].f,pc[i].s);
+    drawStamens(easeOut(clamp((e-6180)/600,0,1)));
+    if(e>6600&&!decoShown){ decoShown=true; document.getElementById('deco').classList.add('go'); }
+    if(e>6900&&!wordsStarted){ wordsStarted=true; startWords(); }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---- Word-by-word message ---- */
+function startWords(){
+  var text="Like a lily that embraces the world with its beauty, your soul gives purpose to life. Keep shining like a lily, keep blooming with grace. Stay simple like a lily — your simplicity is what makes you who you are.";
+  var container=document.getElementById('msgBody');
+  text.split(' ').forEach(function(w){
+    var s=document.createElement('span');
+    s.className='word'; s.textContent=w+' ';
+    container.appendChild(s);
+  });
+  var all=container.querySelectorAll('.word'), idx=0;
+  function next(){ if(idx<all.length){ all[idx++].classList.add('on'); setTimeout(next,148); } }
+  next();
+}
+</script>
+</body>
+</html>
